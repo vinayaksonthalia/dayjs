@@ -348,3 +348,7 @@ it('utc keepLocalTime', () => {
 it('utc diff undefined edge case', () => {
   expect(dayjs().diff(undefined, 'seconds')).toBeDefined()
 })
+
+it("guards utc boundary utc-89-26d3671884", () => {
+  expect(dayjs.utc().utcOffset(16).utcOffset()).toBe(960);
+})
