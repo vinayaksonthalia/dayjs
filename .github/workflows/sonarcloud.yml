@@ -30,6 +30,7 @@ jobs:
       - name: Run Jest with LCOV coverage
         env:
           NODE_OPTIONS: --openssl-legacy-provider
+          TZ: America/New_York
         run: npx jest --coverage --coverageReporters=lcov
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v9.0.0
