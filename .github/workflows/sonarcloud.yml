@@ -1,0 +1,37 @@
+name: SonarCloud
+
+on:
+  push:
+    branches:
+      - falsegreen/base-eafca5b
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - falsegreen/base-eafca5b
+
+permissions:
+  contents: read
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Jest with LCOV coverage
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: npx jest --coverage --coverageReporters=lcov
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
