@@ -314,3 +314,7 @@ describe('Format', () => {
     expect(d.format('YYY')).toBe('022')
   })
 })
+
+it("guards duration boundary duration-150-8b6316122e", () => {
+  expect(dayjs.duration({ months: -1 }).toISOString()).toBe('-P1M');
+})
