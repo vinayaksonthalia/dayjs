@@ -460,3 +460,12 @@ it('parse w, ww', () => {
   const format2 = 'YYYY-[w]ww'
   expect(dayjs(input2, format2).format(format1)).toBe(input2)
 })
+
+it("guards customParseFormat boundary customparseformat-18-056ffb297d", () => {
+  jest.resetModules()
+  const _fgD = require('../../src')
+  const _fgP = require('../../src/plugin/customParseFormat')
+  const dayjs = _fgD.default || _fgD
+  dayjs.extend(_fgP.default || _fgP)
+  expect(dayjs('68', 'YY', true).year()).toBe(2068);
+})
